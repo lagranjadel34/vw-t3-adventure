@@ -5,3 +5,8 @@ dist
 .env
 android/app/build
 build/
+
+# Claves de firma: nunca en el repo
+*.keystore
+*.jks
+*.keystore.gpg
