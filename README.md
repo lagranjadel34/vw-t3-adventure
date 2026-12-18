@@ -8,6 +8,10 @@ Motor: Godot 4.5 (`godot/`). Cada cambio en `godot/` que llega a master genera u
 
 Lo más nuevo arriba. El número coincide con el que muestra Obtainium (0.1.N = Release `apk-N`).
 
+### 0.1.94 · 2026-12-18
+- Nueva firma de la app (más segura). Para actualizar a esta versión hay que desinstalar una vez la anterior; a partir de aquí se actualiza encima como siempre.
+- El juego no cambia.
+
 ### 0.1.93 · 2026-11-01
 - La furgo nota el suelo: en asfalto agarra como antes; en arcén y tierra la cola se suelta antes y el derrape dura más; en hierba y claros se frena más y la velocidad máxima baja.
 - En un charco también agarra menos.
