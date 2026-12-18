@@ -7,7 +7,7 @@ class_name VehicleConfig
 const VEHICLES: Array[Dictionary] = [
 	{
 		"id": "t3_dehler_profi",
-		"nombre": "VW T3 Dehler Profi",
+		"nombre": "Dehler Profi",
 		"anio": 1983,
 		"detalle": ["Motor 1.9 gasolina · 90 CV", "Techo alto de fibra", "Caja de 4 marchas"],
 		"motor": "1.9 gasolina, 90 CV",
@@ -20,7 +20,7 @@ const VEHICLES: Array[Dictionary] = [
 	},
 	{
 		"id": "t3_carthago",
-		"nombre": "VW T3 Carthago",
+		"nombre": "Carthago",
 		"anio": 1982,
 		"detalle": ["Motor 1.6 diésel · 78 CV", "Techo alto blanco", "Llantas de aleación"],
 		"motor": "1.6 diésel, 78 CV",
