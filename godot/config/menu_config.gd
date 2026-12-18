@@ -7,10 +7,14 @@ const START_OPTION := 0
 const QUIT_OPTION := 3
 
 const MENU_X := 14.0
-const TITLE := "VW T3 ADVENTURE"
+const TITLE := "PERNOCTA"
 const TITLE_Y := 36.0
 const TITLE_FONT_SIZE := 20
 const TITLE_OUTLINE := 4
+const SUBTITLE := "A Camper Adventure"
+const SUBTITLE_Y := 54.0
+const SUBTITLE_FONT_SIZE := 10
+const SUBTITLE_OUTLINE := 2
 const PRESS_TEXT_TOUCH := "TOCA LA PANTALLA"
 const PRESS_TEXT_KEYS := "PULSA UNA TECLA"
 const PRESS_BOTTOM_OFFSET := 30.0 # desde abajo
@@ -103,11 +107,10 @@ const CREDITS_FONT_SIZE := 10
 const CREDITS_OUTLINE := 2
 # Pares [papel, nombre]; el papel va en CFG_SECTION_COLOR y el nombre en blanco.
 const CREDITS_LINES: Array = [
-	["Idea, guion y arte", "La Granja del 34"],
-	["Programación", "Ara con Claude (Anthropic)"],
+	["Idea, guion y arte", "34GameStudio"],
+	["Programación", "34GameStudio con Claude (Anthropic)"],
 	["Motor", "Godot Engine (MIT)"],
 	["Letras", "Fredoka y Poppins (SIL OFL)"],
-	["Furgoneta", "VW T3 · 1979-1992"],
 ]
 const CREDITS_NAME_X := 120.0
 const CREDITS_BACK_Y := 150.0

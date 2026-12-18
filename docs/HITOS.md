@@ -44,3 +44,28 @@ Migración por paridad: Phaser queda como referencia. Hitos con prefijo G.
 - [x] G20. Pantalla de paso al campo: al salir de Sevilla hacia el bosque (A-4 o salida sur) se pausa el juego y sale la carretera de montaña al atardecer (imagen de Ara) con la furgo alejándose en perspectiva hasta perderse tras la curva. Sonido: silencio de montaña (viento y pájaros), el motor arranca y se apaga con la distancia; onomatopeyas del motor ("BRRRUM!") que se encogen al alejarse y "pío pío" en el monte. SALTAR (o Esc) la corta. Fondo y furgo recortada con `python3 tools/sprites/transition_road.py`; ajustes en `godot/config/transition_config.gd`. Prueba: `tests/transition_test.gd`.
 - [x] G21. Escribe tu nombre: al pulsar Empezar sale una pantalla para escribir el nombre del personaje (no tiene nombre fijo) antes de la intro; se guarda en Ajustes (`Settings.player_name`) para usarlo en toda la partida. Sin nombre no deja seguir. Prueba: `tests/name_entry_test.gd`.
 - [x] G22. Paso al campo mejorado y objetivo inicial: la cámara arranca a ras de asfalto y se eleva; la furgo humea, lleva los pilotos encendidos, entra en la curva girando (se le ve el costado) y se pierde tras el rasante en vez de desvanecerse; al acabar, la imagen se funde y deja ver el bosque. Al empezar la partida, un recuadro con el objetivo ("Sal de la ciudad y busca un spot donde pasar la noche", con el nombre del jugador) que se cierra al tocar o solo. Pruebas: `tests/transition_test.gd`, `tests/objective_test.gd`.
+
+## v1.0 «Pernocta: A Camper Adventure» (desde 2026-12-18)
+
+- [ ] V1. Fase 1: nombre del juego (título PERNOCTA y subtítulo «A Camper Adventure»; furgos sin marca), créditos a nombre de 34GameStudio y validación del guardado al cargar (silencio, nombre y mejoras).
+- [ ] En el taller, opción «Ver en Google Maps» que abre la ficha real de Karvans (OS.shell_open). Requisito antes de publicar: permiso por escrito de Karvans.
+
+Flujo de objetivos v1.0 (decidido por la dirección el 2026-12-18):
+1. Empieza en mitad de la ciudad. Objetivo: salir de la ciudad.
+2. A los pocos km, avería. El objetivo cambia a: buscar taller.
+3. Al llegar a Karvans, mejoras en el taller (por diseñar). Se instalan en la furgo.
+4. Vuelve el objetivo principal: buscar el spot para acampar.
+
+Taller Karvans es el único taller del juego por ahora: con una avería, en cualquier parte del mapa, hay que llegar a él sí o sí. Futuro: según la gravedad, elegir entre grúa o llegar por tus medios. Pendiente: cómo penalizar sin dinero.
+
+Pendientes v1.0:
+- [ ] Objetivos encadenados (salir → avería → taller → spot).
+- [ ] Avería a los pocos km (hoy solo hay daño de prueba con la tecla K). Dos averías de momento:
+  - Pinchazo: la furgo tira hacia un lado. Se cambia por la rueda de repuesto (arreglo en el sitio) o se va al taller. Sprite: rueda deshinchada visible.
+  - Motor: humo negro y tirones; obliga a ir a Karvans. Sprite: humo negro (además de los estados de daño que ya hay).
+  - Penalización sin dinero: modo cojo (menos potencia y velocidad punta) y la avería empeora si se fuerza.
+- [ ] Sprites de la furgo averiada (Dehler y Carthago): rueda pinchada y humo negro. Los diseña la dirección con IA a partir de foto.
+- [ ] Diseño de las mejoras del taller y su efecto en la furgo (hoy se guardan, pero no cambian nada).
+- [ ] Terminar las pantallas de la intro (las viñetas 4 y 5 siguen con rectángulos de prueba).
+- [ ] Pantallas y gráficos del puzzle de calzos (la lógica existe en `entities/camp_leveling.gd`, sin pantalla).
+- [ ] Pantalla final de la acampada, distinta de la portada del menú.

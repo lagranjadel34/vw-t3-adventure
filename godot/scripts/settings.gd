@@ -6,6 +6,8 @@ const SECTION_SOUND := "sonido"
 const SECTION_VAN := "furgoneta"
 const SECTION_WORKSHOP := "taller"
 const SECTION_PLAYER := "jugador"
+## Largo máximo del nombre guardado (más largo o con saltos de línea se descarta al cargar).
+const PLAYER_NAME_MAX := MenuConfig.NAME_MAX_LENGTH
 
 ## Volumen general de 0 a AudioConfig.VOLUME_STEPS.
 var volume := AudioConfig.VOLUME_DEFAULT
@@ -21,13 +23,37 @@ var player_name := ""
 func _ready() -> void:
 	var cfg := ConfigFile.new()
 	if cfg.load(AudioConfig.SETTINGS_FILE) == OK:
-		volume = clampi(cfg.get_value(SECTION_SOUND, "volumen", volume), 0, AudioConfig.VOLUME_STEPS)
-		muted = cfg.get_value(SECTION_SOUND, "silencio", muted)
+		var saved_volume: Variant = cfg.get_value(SECTION_SOUND, "volumen", volume)
+		if saved_volume is int:
+			volume = clampi(saved_volume, 0, AudioConfig.VOLUME_STEPS)
+		var saved_muted: Variant = cfg.get_value(SECTION_SOUND, "silencio", muted)
+		muted = saved_muted if saved_muted is bool else false
 		vehicle_id = VehicleConfig.find(cfg.get_value(SECTION_VAN, "id", vehicle_id)).id
-		for id: Variant in cfg.get_value(SECTION_WORKSHOP, "mejoras", []):
-			upgrades.append(str(id))
-		player_name = cfg.get_value(SECTION_PLAYER, "nombre", player_name)
+		var saved_upgrades: Variant = cfg.get_value(SECTION_WORKSHOP, "mejoras", [])
+		if saved_upgrades is Array:
+			for id: Variant in saved_upgrades:
+				if id is String and _is_known_upgrade(id) and not upgrades.has(id):
+					upgrades.append(id)
+		player_name = _valid_name(cfg.get_value(SECTION_PLAYER, "nombre", player_name))
 	apply()
+
+
+## Nombre guardado válido: texto recortado, de 1 a PLAYER_NAME_MAX letras y sin saltos de
+## línea. Si no lo es, se queda el de por defecto.
+func _valid_name(value: Variant) -> String:
+	if not value is String:
+		return player_name
+	var text: String = value.strip_edges()
+	if text.is_empty() or text.length() > PLAYER_NAME_MAX or text.contains("\n") or text.contains("\r"):
+		return player_name
+	return text
+
+
+func _is_known_upgrade(id: String) -> bool:
+	for upgrade: Dictionary in WorkshopConfig.UPGRADES:
+		if upgrade.id == id:
+			return true
+	return false
 
 
 func has_upgrade(id: String) -> bool:
