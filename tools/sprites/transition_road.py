@@ -1,6 +1,6 @@
 """Pantalla de transición ciudad -> campo: python3 tools/sprites/transition_road.py
 
-Parte de la imagen de Ara (vistas/transicion/carretera_campo.jpg): recorta la furgo pintada
+Parte de la imagen de la dirección (vistas/transicion/carretera_campo.jpg): recorta la furgo pintada
 como sprite (trasera) y la borra del fondo, rellenando monte y asfalto con sus líneas.
 Godot dibuja después la furgo alejándose por la carretera (godot/ui/map_transition.gd).
 Salen godot/assets/backgrounds/transicion_campo.png y godot/assets/sprites/transicion_furgo.png.

@@ -11,9 +11,10 @@ var stock := {}
 var stacks := {}
 
 
-func _init() -> void:
+## extra_per_size: piezas de más de cada altura (juego de calzos completo del taller).
+func _init(extra_per_size := 0) -> void:
 	for size: int in GameConfig.CAMP_PIECES_CM:
-		stock[size] = GameConfig.CAMP_PIECES_PER_SIZE
+		stock[size] = GameConfig.CAMP_PIECES_PER_SIZE + extra_per_size
 	for wheel: StringName in WHEELS:
 		stacks[wheel] = []
 
@@ -61,3 +62,9 @@ func take(wheel: StringName) -> bool:
 	var size: int = stacks[wheel].pop_back()
 	stock[size] += 1
 	return true
+
+
+## Puzzle con los calzos montados en el taller (id de Settings.mounted("calzos")).
+static func for_calzos(calzos_id: String) -> CampLeveling:
+	var full := calzos_id == "calzos_completo"
+	return CampLeveling.new(WorkshopConfig.CALZOS_EXTRA_PER_SIZE if full else 0)

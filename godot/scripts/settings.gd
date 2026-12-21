@@ -32,8 +32,8 @@ func _ready() -> void:
 		var saved_upgrades: Variant = cfg.get_value(SECTION_WORKSHOP, "mejoras", [])
 		if saved_upgrades is Array:
 			for id: Variant in saved_upgrades:
-				if id is String and _is_known_upgrade(id) and not upgrades.has(id):
-					upgrades.append(id)
+				if id is String and _is_known_upgrade(id):
+					mount_upgrade(id, false)
 		player_name = _valid_name(cfg.get_value(SECTION_PLAYER, "nombre", player_name))
 	apply()
 
@@ -50,21 +50,35 @@ func _valid_name(value: Variant) -> String:
 
 
 func _is_known_upgrade(id: String) -> bool:
-	for upgrade: Dictionary in WorkshopConfig.UPGRADES:
-		if upgrade.id == id:
-			return true
-	return false
+	return not WorkshopConfig.find(id).is_empty()
 
 
 func has_upgrade(id: String) -> bool:
 	return upgrades.has(id)
 
 
-func install_upgrade(id: String) -> void:
-	if has_upgrade(id):
+## Monta una pieza y quita la que hubiera de su categoría (una por categoría).
+## Las de nivel 0 (de serie) no se guardan: montarlas es quitar la otra.
+func mount_upgrade(id: String, persist := true) -> void:
+	var piece := WorkshopConfig.find(id)
+	if piece.is_empty():
 		return
-	upgrades.append(id)
-	save()
+	for other: String in upgrades.duplicate():
+		if WorkshopConfig.find(other).get("category") == piece.category:
+			upgrades.erase(other)
+	if piece.level > 0:
+		upgrades.append(id)
+	if persist:
+		save()
+
+
+## Pieza montada en una categoría: la guardada o, si no hay, la de serie.
+func mounted(category: String) -> String:
+	for id: String in upgrades:
+		if WorkshopConfig.find(id).get("category") == category:
+			return id
+	var stock: Array = WorkshopConfig.in_category(category)
+	return stock[0].id if not stock.is_empty() else ""
 
 
 func set_volume(value: int) -> void:

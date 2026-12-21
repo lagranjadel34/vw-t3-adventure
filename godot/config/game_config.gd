@@ -204,13 +204,70 @@ const MAP_WORKSHOP_TYPE := "taller"
 const MAP_WORKSHOP_EXIT_SUFFIX := "_salida"
 const WORKSHOP_EXIT_ROT_DEG := 0.0
 const WORKSHOP_NAMES := {"taller_karvans": "Taller Karvans"}
+# Ficha real del taller en Google Maps (botón del menú del taller). Antes de publicar
+# hace falta el permiso por escrito de Karvans (ver docs/HITOS.md).
+const WORKSHOP_MAPS_URLS := {"taller_karvans": "https://maps.app.goo.gl/8XBCv6vUZ24yYawQ9"}
 # Menú del taller (provisional, hasta hacer el de verdad).
 const WORKSHOP_LAYER := 20
 
-# --- Objetivo al empezar la partida (`ui/objective_box.gd`): no pausa; se va al tocar o solo ---
+# --- Objetivos encadenados (`entities/trip.gd`): salir -> avería -> taller -> spot ---
+# Cada etapa (Trip.Stage) tiene su texto; la primera saluda con el nombre del jugador.
 const OBJECTIVE_TITLE := "Objetivo"
-const OBJECTIVE_TEXT := "Sal de la ciudad y busca un spot donde pasar la noche."
-const OBJECTIVE_TEXT_NAMED := "%s, sal de la ciudad y busca un spot donde pasar la noche."
+const OBJECTIVE_TEXT := "Sal de la ciudad."
+const OBJECTIVE_TEXT_NAMED := "%s, sal de la ciudad."
+const OBJECTIVE_ROAD := "Sigue la carretera."
+const OBJECTIVE_WORKSHOP := "Busca un taller: Karvans, a la salida de Sevilla."
+const OBJECTIVE_SPOT := "Furgo lista. Busca un spot donde pasar la noche."
+# Zona del mapa (objeto de tipo `spot`) donde se acampa.
+const MAP_SPOT_TYPE := "spot"
+# Taller al que lleva la grúa y mapa donde está.
+const TOW_WORKSHOP := "taller_karvans"
+const TOW_MAP := &"sevilla"
+
+# --- Averías (`entities/van.gd`): saltan a los pocos km de salir de la ciudad ---
+# Escala del juego: 1 km son unas 3,5 vueltas del ancho del bosque (METERS_PER_PIXEL).
+const BREAKDOWN_AFTER_KM := 0.4
+# Tipos de avería (se elige una al azar). speed_ratio: tope de velocidad en modo cojo
+# (fracción de la normal); pull: volante que mete solo (+ = derecha); jerk_*: tirones
+# (cada `jerk_every_s` el motor corta `jerk_cut_s`); black_smoke: el escape echa el humo del
+# daño máximo. options: acciones del panel.
+const BREAKDOWNS := {
+	&"pinchazo": {
+		"speed_ratio": 0.45, "pull": 0.18, "jerk_every_s": 0.0, "jerk_cut_s": 0.0, "black_smoke": false,
+		"title": "¡Pinchazo!",
+		"text": "La furgo tira hacia un lado: rueda pinchada.",
+		"options": [&"rueda", &"grua"],
+	},
+	&"motor": {
+		"speed_ratio": 0.55, "pull": 0.0, "jerk_every_s": 2.4, "jerk_cut_s": 0.35, "black_smoke": true,
+		"title": "¡Avería de motor!",
+		"text": "Humo negro y tirones. Hay que llegar a Karvans.",
+		"options": [&"seguir", &"grua"],
+	},
+}
+const BREAKDOWN_ACTIONS := {
+	&"rueda": "Cambiar la rueda",
+	&"seguir": "Seguir hasta el taller",
+	&"grua": "Llamar a la grúa",
+}
+# Forzar en modo cojo: con el gas pisado cerca del tope (fracción) durante estos segundos,
+# el daño sube un nivel. Con el daño al máximo la furgo se para y solo queda la grúa.
+const BREAKDOWN_FORCE_RATIO := 0.95
+const BREAKDOWN_FORCE_S := 6.0
+const STRANDED_TITLE := "La furgo no anda"
+const STRANDED_TEXT := "La has forzado demasiado. Toca llamar a la grúa."
+const SPARE_TITLE := "Rueda cambiada"
+const SPARE_TEXT := "Llevas la de repuesto. Karvans te pondrá una nueva."
+const SPARE_OK := "Seguir"
+# Puzzle de cambio de rueda: pendiente; de momento el panel la cambia directamente.
+const SPOT_TITLE := "¡Spot encontrado!"
+const SPOT_TEXT := "Aquí pasarás la noche. Antes, nivela la furgo con los calzos."
+const SPOT_LEVEL := "Poner calzos"
+const STORY_PANEL_LAYER := 21
+const STORY_PANEL_TEXT_WIDTH := 280.0
+# Hueco de la viñeta mientras no haya arte (mismo tamaño que la foto del taller).
+const STORY_PANEL_PLACEHOLDER := "Viñeta (pendiente)"
+
 const OBJECTIVE_HINT_TOUCH := "Toca para cerrar"
 const OBJECTIVE_HINT_KEYS := "Pulsa una tecla"
 const OBJECTIVE_LAYER := 9 # encima del HUD, debajo de los fundidos
@@ -238,7 +295,34 @@ const WORKSHOP_TITLE_Y := 26.0
 const WORKSHOP_TEXT_Y := 50.0
 const WORKSHOP_ROW_Y := 80.0
 const WORKSHOP_ROW_SPACING := 22.0
+# Menú del taller: más apretado, caben las mejoras, Google Maps y Salir en 180 px.
+const WORKSHOP_MENU_ROW_SPACING := 20.0
 const WORKSHOP_ACCENT := Color("d8742a")
+## Menú del taller en 3 columnas (pestañas · piezas · ficha), dentro de 320x180 centrado.
+const WORKSHOP_MENU_TITLE_Y := 12.0
+const WORKSHOP_MENU_TITLE_SIZE := 14
+const WORKSHOP_MENU_NOTE_Y := 28.0
+const WORKSHOP_MENU_TOP := 38.0
+const WORKSHOP_MENU_TAB_X := 6.0
+const WORKSHOP_MENU_TAB_W := 58.0
+const WORKSHOP_MENU_LIST_X := 68.0
+const WORKSHOP_MENU_LIST_W := 104.0
+const WORKSHOP_MENU_CARD_X := 176.0
+const WORKSHOP_MENU_CARD_W := 138.0
+const WORKSHOP_MENU_CARD_H := 112.0
+const WORKSHOP_MENU_ROW_H := 24.0 # zona de toque (>= TAP_MIN_HEIGHT)
+const WORKSHOP_MENU_ROW_GAP := 3.0
+const WORKSHOP_MENU_FONT := 9
+const WORKSHOP_MENU_CARD_FONT := 8
+const WORKSHOP_MENU_IMAGE := 48.0 # lado del dibujo de la ficha
+const WORKSHOP_MENU_MOUNT_H := 24.0
+const WORKSHOP_MENU_BOTTOM_Y := 154.0
+const WORKSHOP_MENU_BOTTOM_H := 22.0
+const WORKSHOP_MENU_PANEL := Color("2a2f38")
+const WORKSHOP_MENU_PANEL_ON := Color("4a3a2a")
+const WORKSHOP_MENU_CARD_BG := Color("d9e3e5")
+const WORKSHOP_MENU_CARD_TEXT := Color("1d2430")
+const WORKSHOP_MENU_HOLE := Color("8a9096")
 const WORKSHOP_DISABLED := Color("7a7a7a")
 # Popup "¿Entrar?": hueco de la foto, pregunta y opciones.
 const WORKSHOP_PHOTO_TOP := 40.0

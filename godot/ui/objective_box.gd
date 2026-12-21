@@ -1,17 +1,20 @@
 class_name ObjectiveBox
 extends CanvasLayer
-## Recuadro con el objetivo al empezar la partida. No pausa el juego: se va al tocar la
+## Recuadro con el objetivo (al empezar y cada vez que cambia, ver entities/trip.gd). No pausa el juego: se va al tocar la
 ## pantalla, al pulsar una tecla o solo al cabo de unos segundos.
 
 signal closed
 
 var _panel := PanelContainer.new()
 var _closing := false
+var _goal := ""
 
 
-static func create() -> ObjectiveBox:
+## `goal` vacío = el objetivo de inicio (con el nombre del jugador si lo hay).
+static func create(goal := "") -> ObjectiveBox:
 	var box := ObjectiveBox.new()
 	box.layer = GameConfig.OBJECTIVE_LAYER
+	box._goal = goal
 	return box
 
 
@@ -34,7 +37,9 @@ func _ready() -> void:
 	var title := _text(GameConfig.OBJECTIVE_TITLE, UiKit.fredoka(true), GameConfig.OBJECTIVE_TITLE_SIZE, GameConfig.OBJECTIVE_BORDER)
 	column.add_child(title)
 	var who := Settings.player_name
-	var goal := GameConfig.OBJECTIVE_TEXT_NAMED % who if who != "" else GameConfig.OBJECTIVE_TEXT
+	var goal := _goal
+	if goal == "":
+		goal = GameConfig.OBJECTIVE_TEXT_NAMED % who if who != "" else GameConfig.OBJECTIVE_TEXT
 	var text := _text(goal, UiKit.fredoka(), GameConfig.OBJECTIVE_TEXT_SIZE, Color.WHITE)
 	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	text.custom_minimum_size.x = GameConfig.OBJECTIVE_WIDTH - GameConfig.OBJECTIVE_PADDING * 2

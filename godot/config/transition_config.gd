@@ -1,5 +1,5 @@
 class_name TransitionConfig
-## Pantalla de paso de la ciudad al campo: la imagen de Ara (carretera de montaña al atardecer)
+## Pantalla de paso de la ciudad al campo: la imagen de la dirección (carretera de montaña al atardecer)
 ## y la furgo alejándose por la carretera mientras el motor rompe el silencio.
 ## Posiciones en píxeles de la imagen (1195x896); `tools/sprites/transition_road.py` saca
 ## el fondo sin la furgo y la furgo recortada.

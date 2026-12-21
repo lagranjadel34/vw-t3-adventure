@@ -7,4 +7,4 @@
 - Diseño central: salir del ruido de la ciudad al silencio del campo; caja de cambios con holgura que se arregla en el taller; desgaste/averías y talleres como base del RPG.
 - Estado: `docs/HITOS.md`. Furgos: `docs/VEHICULOS.md`. Arte: `docs/ARTE.md`.
 - Repo GitHub: lagranjadel34/vw-t3-adventure.
-- Preferencias de Ara: respuestas concisas, pasos accionables, solo lo modificado, en español.
+- Preferencias de la dirección: respuestas concisas, pasos accionables, solo lo modificado, en español.

@@ -105,7 +105,7 @@ export const INTRO_PANELS: IntroPanel[] = [
     text: 'Ruido, prisas, humo.',
   },
   {
-    // Ara dentro de la T3, en mitad del atasco (humo de tubos de escape)
+    // El personaje dentro de la furgo, en mitad del atasco (humo de tubos de escape)
     bgColor: 0x000000,
     shapes: [],
     image: {

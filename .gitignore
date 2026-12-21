@@ -10,3 +10,6 @@ build/
 *.keystore
 *.jks
 *.keystore.gpg
+
+# Versión alternativa para GBA (proyecto aparte de la dirección): nunca en este repo
+Pernocta pocket/

@@ -78,7 +78,7 @@ const PANELS := [
 		"text": "Ruido, prisas, humo.",
 	},
 	{
-		# Ara dentro de la T3, en mitad del atasco (humo de tubos de escape)
+		# El personaje dentro de la furgo, en mitad del atasco (humo de tubos de escape)
 		"bg": Color("000000"),
 		"shapes": [],
 		"image": {

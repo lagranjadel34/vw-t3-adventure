@@ -1,7 +1,7 @@
 """Vista superior de la T3 en alta resolución para girarla en el juego: python3 tools/sprites/top_hd.py
 
 En vez de 24 frames ya girados en píxel art, Godot gira esta textura sin escalones (con
-filtro lineal y mipmaps), así que la furgo gira suave y conserva el detalle del dibujo de Ara.
+filtro lineal y mipmaps), así que la furgo gira suave y conserva el detalle del dibujo de la dirección.
 Sale de la vista superior de cada ficha (ficha_top.py) a HD_SCALE veces el tamaño de juego,
 morro a la derecha, con el daño y las luces de cada estado:
 godot/assets/sprites/<furgo>/top_d<daño>[_luces].png

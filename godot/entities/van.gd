@@ -17,6 +17,8 @@ var load_kg := GameConfig.VAN_DEFAULT_LOAD_KG
 var drifting := false
 ## Superficie bajo la furgo (GameConfig.SURFACES); la pone la escena cada frame.
 var surface: Dictionary = GameConfig.SURFACE_ROAD
+## Agarre extra fuera del asfalto (neumáticos all-terrain del taller; 0 = de serie).
+var offroad_grip_bonus := 0.0
 
 ## Volante aplicado este frame en [-1, 1] (teclado o joystick), para el sprite.
 var steer := 0.0
@@ -26,6 +28,18 @@ var damage_level := 0
 
 ## Caja de cambios: la potencia depende de la marcha metida.
 var gearbox := Gearbox.new()
+
+## Avería actual (clave de GameConfig.BREAKDOWNS; vacía = ninguna). Modo cojo: menos tope,
+## tira hacia un lado (pinchazo) o da tirones (motor). Forzarla sube el daño.
+var fault: StringName = &""
+## Daño al máximo por forzar la avería: la furgo ya no anda (solo queda la grúa).
+var stranded := false
+## Avisa cuando la furgo se queda parada por forzar la avería.
+signal stranded_now
+
+# Segundos forzando la avería (gas a tope en modo cojo) y reloj de los tirones.
+var _forced_s := 0.0
+var _jerk_clock := 0.0
 
 var _trip_meters := 0.0
 # Marcha atrás: solo si se pisa el freno con la furgo parada; dura mientras siga pisado.
@@ -97,6 +111,60 @@ func cycle_damage() -> void:
 	damage_level = (damage_level + 1) % GameConfig.VAN_DAMAGE_LEVELS
 
 
+## Se avería (clave de GameConfig.BREAKDOWNS).
+func break_down(kind: StringName) -> void:
+	fault = kind
+	_forced_s = 0.0
+	_jerk_clock = 0.0
+
+
+## Taller (o rueda de repuesto): sin avería. `full` también quita el daño (taller).
+func repair(full := true) -> void:
+	fault = &""
+	stranded = false
+	_forced_s = 0.0
+	if full:
+		damage_level = 0
+
+
+## El escape echa humo negro (avería de motor).
+var black_smoke: bool:
+	get:
+		return _fault_data().get("black_smoke", false)
+
+
+## Datos de la avería actual (vacío si no hay).
+func _fault_data() -> Dictionary:
+	return GameConfig.BREAKDOWNS.get(fault, {})
+
+
+## El motor corta en este momento (tirón de la avería de motor).
+func _jerking() -> bool:
+	var data := _fault_data()
+	var every: float = data.get("jerk_every_s", 0.0)
+	if every <= 0.0:
+		return false
+	var cut: float = data.jerk_cut_s
+	return fmod(_jerk_clock, every) < cut
+
+
+## Gas a fondo cerca del tope del modo cojo: si dura, el daño sube; al máximo, se para.
+func _update_forcing(spd: float, delta: float) -> void:
+	if fault == &"" or stranded:
+		return
+	if gas_input and spd >= _limp_speed() * surface.speed * GameConfig.BREAKDOWN_FORCE_RATIO:
+		_forced_s += delta
+	else:
+		_forced_s = maxf(_forced_s - delta, 0.0)
+	if _forced_s < GameConfig.BREAKDOWN_FORCE_S:
+		return
+	_forced_s = 0.0
+	damage_level = mini(damage_level + 1, GameConfig.VAN_DAMAGE_LEVELS - 1)
+	if damage_level == GameConfig.VAN_DAMAGE_LEVELS - 1:
+		stranded = true
+		stranded_now.emit()
+
+
 ## Eje delantero en coordenadas de mundo (la cámara mira hacia donde va el morro).
 var front: Vector2:
 	get:
@@ -115,7 +183,13 @@ func _physics_process(delta: float) -> void:
 
 	# Modelo bicicleta: parada no gira; marcha atrás invierte el giro.
 	var wheelbase := _length() * (GameConfig.VAN_FRONT_AXLE_RATIO + GameConfig.VAN_REAR_AXLE_RATIO)
-	var yaw_rate := (spd / wheelbase) * tan(deg_to_rad(GameConfig.VAN_MAX_STEER_DEG) * steer)
+	# Pinchazo: la rueda pinchada mete volante sola (el sprite sigue mostrando el del jugador).
+	var pull: float = _fault_data().get("pull", 0.0)
+	var wheel := clampf(steer + pull, -1.0, 1.0)
+	var yaw_rate := (spd / wheelbase) * tan(deg_to_rad(GameConfig.VAN_MAX_STEER_DEG) * wheel)
+	_jerk_clock += delta
+	# Tirón del motor: ese rato es como soltar el gas.
+	var gas := gas_input and not _jerking()
 
 	# Pedales: sin acelerador no hay potencia (solo rueda por inercia).
 	# Freno: con la furgo parada, pisarlo mete marcha atrás (mientras siga pisado);
@@ -136,18 +210,19 @@ func _physics_process(delta: float) -> void:
 		spd = _toward_zero(spd, GameConfig.VAN_BRAKE_DECELERATION * weight * delta)
 	elif handbrake:
 		spd = _toward_zero(spd, GameConfig.VAN_HANDBRAKE_DECELERATION * weight * delta)
-	elif gearbox.shifting and gas_input:
+	elif gearbox.shifting and gas:
 		# Embrague pisado: sin empuje y rodando, la furgo pierde algo de velocidad.
 		spd = _toward_zero(spd, GameConfig.GEAR_SHIFT_DRAG * delta)
-	elif gas_input and spd < _top_speed():
+	elif gas and spd < _top_speed():
 		drive = gearbox.acceleration(spd)
 		spd = minf(spd + drive * weight * delta, _top_speed())
-	elif not gas_input:
+	elif not gas:
 		spd = _toward_zero(spd, GameConfig.VAN_DRAG * surface.drag * Gearbox.coast_drag_ratio(gearbox.gear) * delta)
 	# Pasado de vueltas (tras reducir): el motor retiene hasta el tope de la marcha.
 	if not _reversing and spd > _top_speed():
 		spd = move_toward(spd, _top_speed(), GameConfig.GEAR_ENGINE_BRAKE * delta)
 	gearbox.update(spd, delta)
+	_update_forcing(spd, delta)
 	spd = clampf(spd, -GameConfig.VAN_MAX_REVERSE_SPEED, GameConfig.VAN_MAX_SPEED)
 
 	# Agarre: más carga, antes se suelta la cola. Tracción trasera: acelerando en curva
@@ -155,14 +230,14 @@ func _physics_process(delta: float) -> void:
 	var lateral_accel := absf(spd * yaw_rate)
 	var moving := absf(spd) > GameConfig.VAN_STOP_SPEED
 	var drive_share := drive / GameConfig.VAN_ACCELERATION
-	var grip_limit: float = GameConfig.VAN_GRIP_LIMIT * surface.grip * weight * (1.0 - GameConfig.VAN_REAR_DRIVE_GRIP_LOSS * drive_share)
+	var grip_limit: float = GameConfig.VAN_GRIP_LIMIT * _grip() * weight * (1.0 - GameConfig.VAN_REAR_DRIVE_GRIP_LOSS * drive_share)
 	var over_limit: bool = lateral_accel > grip_limit
 	if moving and (handbrake or over_limit):
 		drifting = true
 	if drifting:
 		_slip = _side_speed()
-		var grip: float = (GameConfig.VAN_HANDBRAKE_GRIP if handbrake else GameConfig.VAN_DRIFT_GRIP) * surface.grip
-		if gas_input and not handbrake:
+		var grip: float = (GameConfig.VAN_HANDBRAKE_GRIP if handbrake else GameConfig.VAN_DRIFT_GRIP) * _grip()
+		if gas and not handbrake:
 			grip *= GameConfig.VAN_DRIFT_GAS_GRIP_RATIO
 		_slip *= exp(-grip * delta)
 		# El peso del motor trasero sigue empujando la cola hacia fuera (hay que contravolantear).
@@ -211,8 +286,26 @@ func _heading() -> Vector2:
 
 
 ## Tope de velocidad de la marcha actual en esta superficie (px/s).
+## Con avería, el modo cojo la recorta; parada del todo (stranded), no anda.
+## Agarre de la superficie; fuera del asfalto, con el extra de los neumáticos (nunca más que el asfalto).
+func _grip() -> float:
+	var base: float = surface.grip
+	if base >= GameConfig.SURFACE_ROAD.grip:
+		return base
+	return minf(base * (1.0 + offroad_grip_bonus), GameConfig.SURFACE_ROAD.grip)
+
+
 func _top_speed() -> float:
-	return Gearbox.max_speed(gearbox.gear) * surface.speed
+	if stranded:
+		return 0.0
+	return minf(Gearbox.max_speed(gearbox.gear), _limp_speed()) * surface.speed
+
+
+## Tope absoluto del modo cojo (px/s): con avería, una fracción de la punta de la furgo.
+## No depende de la marcha, así el automático sigue cambiando con normalidad.
+func _limp_speed() -> float:
+	var ratio: float = _fault_data().get("speed_ratio", 1.0)
+	return GameConfig.VAN_MAX_SPEED * ratio
 
 
 ## Izquierda del morro.

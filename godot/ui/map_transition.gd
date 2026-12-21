@@ -1,6 +1,6 @@
 class_name MapTransition
 extends CanvasLayer
-## Paso de la ciudad al campo: carretera de montaña al atardecer (imagen de Ara) y la furgo
+## Paso de la ciudad al campo: carretera de montaña al atardecer (imagen de la dirección) y la furgo
 ## alejándose, que gira en la curva y se pierde tras el rasante; la cámara sube del suelo. El motor rompe el silencio y suelta onomatopeyas que se encogen con la distancia.
 ## Corre con el juego en pausa: el juego se funde a negro, `covered` (cargar el siguiente mapa
 ## a oscuras), sale la escena y al acabar se funde dejando ver el campo; `finished`: reanudar.
@@ -236,7 +236,7 @@ func _apply_camera() -> void:
 	_stage.position = pos
 
 
-## Escala de la furgo en la imagen (1 = como la pintó Ara).
+## Escala de la furgo en la imagen (1 = como la pintó la dirección).
 func van_scale() -> float:
 	return 1.0 / _depth
 

@@ -1,6 +1,6 @@
-"""Vista superior de la ficha de Ara -> sprite del juego (cámara cenital del mapa).
+"""Vista superior de la ficha de la dirección -> sprite del juego (cámara cenital del mapa).
 
-Con la cámara encima, el modelo 3D solo enseña el techo; la vista superior que Ara dibujó en
+Con la cámara encima, el modelo 3D solo enseña el techo; la vista superior que la dirección dibujó en
 la ficha de cada furgo es mucho más reconocible. Este módulo:
 
 1. `python3 tools/sprites/ficha_top.py` recorta esa vista de cada ficha (FICHAS) quitando el
