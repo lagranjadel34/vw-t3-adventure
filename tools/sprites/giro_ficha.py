@@ -29,16 +29,16 @@ FRAMES = [
     (VISTAS, (60, 45, 350, 352), [(207, 236, 11)]),  # frontal
     (TRES_CUARTOS, (140, 108, 578, 382), [(501, 283, 9)]),  # «vista frontal izquierda»
     (VISTAS, (705, 400, 1268, 700), []),  # «vista lateral derecha»
-    (TRES_CUARTOS, (760, 400, 1205, 668), [(845, 578, 9)]),  # «vista trasera derecha»
+    (TRES_CUARTOS, (760, 400, 1205, 700), [(845, 578, 9)]),  # «vista trasera derecha»
     (VISTAS, (380, 45, 655, 352), [(515, 236, 10)]),  # trasera
-    (TRES_CUARTOS, (140, 400, 585, 668), [(498, 578, 9)]),  # «vista trasera izquierda»
+    (TRES_CUARTOS, (140, 400, 585, 700), [(498, 578, 9)]),  # «vista trasera izquierda»
     (VISTAS, (78, 400, 632, 700), []),  # «vista lateral izquierda»
     (TRES_CUARTOS, (768, 108, 1205, 382), [(842, 283, 9)]),  # «vista frontal derecha»
 ]
 
 FRAME = (96, 56)  # px del juego por frame
 BODY_H = 44  # alto de la furgo en px del juego (todas igual: misma escala aparente)
-GROUND_PAD = 3  # px libres bajo las ruedas (línea de suelo común)
+GROUND_PAD = 4  # px libres bajo las ruedas (línea de suelo común)
 BG_TOL = 34  # diferencia de color para considerar fondo (rejilla y sombra clara incluidas)
 # Sombras del suelo de cada ficha (medidas): se quitan como el fondo; la plataforma la pone el juego.
 SHADOWS = [(160, 190, 195), (170, 193, 199), (201, 222, 226)]

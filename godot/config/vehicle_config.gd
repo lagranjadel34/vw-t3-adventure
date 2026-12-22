@@ -15,7 +15,7 @@ const VEHICLES: Array[Dictionary] = [
 		# Escaparate: 8 vistas recortadas de la ficha de la dirección (tools/sprites/giro_ficha.py).
 		"giro": "res://assets/vehicles/furgoneta_azul_giro/giro.png",
 		"giro_frames": 8, "giro_rows": 1, "giro_turn_s": 0.22,
-		"giro_ground": 53, # px desde arriba del frame hasta la línea de suelo
+		"giro_ground": 52, # px desde arriba del frame hasta la línea de suelo
 		"giro_lateral": 2, # frame de perfil (quieta al llegar a ella)
 		"laterales": ["res://assets/vehicles/dehler_lateral.png", "res://assets/vehicles/dehler_derecha.png"],
 		"carga": "camper",
