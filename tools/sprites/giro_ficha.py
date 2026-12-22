@@ -43,6 +43,9 @@ BG_TOL = 34  # diferencia de color para considerar fondo (rejilla y sombra clara
 # Sombras del suelo de cada ficha (medidas): se quitan como el fondo; la plataforma la pone el juego.
 SHADOWS = [(160, 190, 195), (170, 193, 199), (201, 222, 226)]
 SHADOW_TOL = 45  # suma de diferencias RGB
+# Las sombras son azuladas (azul - rojo >= 25); las llantas plateadas no (~16): sin esto la
+# rueda trasera de las 3/4 traseras se quedaba con un agujero.
+SHADOW_MIN_BLUE = 21
 MIN_PART = 0.04  # trozos sueltos menores que esto (fracción del mayor) se quitan: restos de rótulos
 
 
@@ -73,6 +76,8 @@ def quitar_fondo(im: Image.Image) -> Image.Image:
     def near(c):
         if sum(abs(c[i] - bg[i]) for i in range(3)) <= BG_TOL * 3 and max(abs(c[i] - bg[i]) for i in range(3)) <= BG_TOL * 1.6:
             return True
+        if c[2] - c[0] < SHADOW_MIN_BLUE:
+            return False
         return any(sum(abs(c[i] - s[i]) for i in range(3)) <= SHADOW_TOL for s in SHADOWS)
 
     seen = bytearray(w * h)
