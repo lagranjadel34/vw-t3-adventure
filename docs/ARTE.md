@@ -132,6 +132,12 @@ Dos formas válidas de entregarlo:
 
 Al revisar (agente): medir alto, largo y diámetro de rueda contra las vistas actuales (tolerancia ±2 px tras escalar) y comprobar que el giro no da saltos. Ojo: en la ficha actual el frontal y la trasera están a la altura de los ojos y las 3/4 un poco desde arriba; si el giro de 16 se nota a saltos, pedir las 16 vistas en la misma hoja y con la misma cámara.
 
+**5. `rueda-superior-rodado` (ruedas de la furgo en el mapa)**
+La vista superior del juego (`godot/assets/sprites/*/top_d*.png`) y la de la ficha no enseñan las ruedas: la carrocería las tapa. Para que se vea a las delanteras girar con el volante y a las cuatro rodar hace falta un dibujo nuevo; no se puede sacar recortando.
+Medidas en el juego (13 px por metro): rueda de 0,65 m de diámetro y 0,19 m de ancho → unos 9x3 px en el juego, 34x10 px en la textura HD (x4). Asoman 1 px por cada lado de la carrocería.
+Adjuntar: `referencias/vw-t3-adventure/ficha-furgoneta-azul-1985-v2.jpeg` (estilo y la vista superior).
+> Hoja de sprites en pixel art retro de 16 bits con el mismo estilo que la imagen adjunta: un neumático de furgoneta visto desde justo encima, tumbado en horizontal (rueda hacia la derecha), en 3 fotogramas de una animación de rodado, uno al lado del otro y a la misma escala. Solo se ve la banda de rodadura: un rectángulo de puntas redondeadas, unas 3,4 veces más largo que ancho, con tacos de goma en líneas transversales. En cada fotograma los tacos están desplazados un tercio de la distancia entre dos tacos, para que al repetir 1-2-3 parezca que rueda. Colores: goma #272b2e, tacos claros #3e4347, contorno #131315. Sin llanta, sin sombra, sin texto, sin logotipos. Fondo liso #bad5ce. Dibújalo grande (unos 340 px de largo) para poder reducirlo sin perder los tacos.
+
 Al revisar (agente): comprobar con las medidas que la escala y la línea de suelo coinciden entre los 3 archivos, que no queda ningún logo ni matrícula legible y que los colores están a menos de 10 de diferencia de los de arriba.
 
 ### Texto guía para la IA
