@@ -2,17 +2,21 @@ class_name VehicleConfig
 ## Furgonetas elegibles en "Elegir camperizador". La primera es la de por defecto.
 ## Cada una trae su vista superior en HD por estado (ver tools/sprites/top_hd.py)
 ## y su camperización (clave de GameConfig.VAN_LOAD_PRESETS_KG, que da la carga en kg).
-## Ficha técnica: vistas laterales recortadas de la ficha dibujada por Ara y datos.
+## Ficha técnica: vistas laterales recortadas de la ficha dibujada por la dirección y datos.
 
 const VEHICLES: Array[Dictionary] = [
 	{
 		"id": "t3_dehler_profi",
-		"nombre": "VW T3 Dehler Profi",
-		"anio": 1983,
+		"nombre": "Furgoneta azul",
+		"anio": 1985,
 		"detalle": ["Motor 1.9 gasolina · 90 CV", "Techo alto de fibra", "Caja de 4 marchas"],
 		"motor": "1.9 gasolina, 90 CV",
 		"sprites": "res://assets/sprites/dehler/top_d%d%s.png",
-		"giro": "res://assets/sprites/dehler/garage.png",
+		# Escaparate: 8 vistas recortadas de la ficha de la dirección (tools/sprites/giro_ficha.py).
+		"giro": "res://assets/vehicles/furgoneta_azul_giro/giro.png",
+		"giro_frames": 8, "giro_rows": 1, "giro_turn_s": 0.22,
+		"giro_ground": 52, # px desde arriba del frame hasta la línea de suelo
+		"giro_lateral": 2, # frame de perfil (quieta al llegar a ella)
 		"laterales": ["res://assets/vehicles/dehler_lateral.png", "res://assets/vehicles/dehler_derecha.png"],
 		"carga": "camper",
 		"techo": "Fibra, con escotilla",
@@ -20,12 +24,14 @@ const VEHICLES: Array[Dictionary] = [
 	},
 	{
 		"id": "t3_carthago",
-		"nombre": "VW T3 Carthago",
-		"anio": 1982,
-		"detalle": ["Motor 1.6 diésel · 78 CV", "Techo alto blanco", "Llantas de aleación"],
+		"nombre": "Furgoneta marrón",
+		"anio": 1983,
+		"detalle": ["Motor 1.6 diésel · 78 CV", "Techo alto blanco", "Faros antiniebla"],
 		"motor": "1.6 diésel, 78 CV",
 		"sprites": "res://assets/sprites/carthago/top_d%d%s.png",
 		"giro": "res://assets/sprites/carthago/garage.png",
+		"giro_ground": 43,
+		"giro_lateral": 0,
 		"laterales": ["res://assets/vehicles/carthago_lateral.png", "res://assets/vehicles/carthago_derecha.png"],
 		"carga": "camper",
 		"techo": "Blanco, redondeado",

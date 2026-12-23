@@ -7,10 +7,14 @@ const START_OPTION := 0
 const QUIT_OPTION := 3
 
 const MENU_X := 14.0
-const TITLE := "VW T3 ADVENTURE"
+const TITLE := "PERNOCTA"
 const TITLE_Y := 36.0
 const TITLE_FONT_SIZE := 20
 const TITLE_OUTLINE := 4
+const SUBTITLE := "A Camper Adventure"
+const SUBTITLE_Y := 54.0
+const SUBTITLE_FONT_SIZE := 10
+const SUBTITLE_OUTLINE := 2
 const PRESS_TEXT_TOUCH := "TOCA LA PANTALLA"
 const PRESS_TEXT_KEYS := "PULSA UNA TECLA"
 const PRESS_BOTTOM_OFFSET := 30.0 # desde abajo
@@ -95,6 +99,16 @@ const GARAGE_TURN_S := 0.12 # tiempo por rumbo al girar en el escaparate
 const GARAGE_GIRO_COLS := 24
 const GARAGE_GIRO_ROWS := 4 # filas de rueda; el escaparate usa la primera
 const GARAGE_ARROW_DX := 64.0 # flechas a cada lado de la furgo
+# Escaparate (giro a saltos de ángulo sobre una plataforma, como las selecciones de los juegos de
+# carreras de 16 bits). Los valores por furgo (frames, ritmo, línea de suelo) están en VehicleConfig.
+const GARAGE_SETTLE_S := 0.6 # al cambiar de furgo, quieta de perfil antes de girar
+const GARAGE_PLATFORM_SIZE := Vector2(92, 14) # elipse bajo las ruedas
+const GARAGE_PLATFORM_COLOR := Color(0.85, 0.89, 0.92, 0.35)
+const GARAGE_PLATFORM_RIM := Color(1, 1, 1, 0.55)
+const GARAGE_PLATFORM_SEGMENTS := 24
+const GARAGE_JUMP_PX := 8.0 # salto al elegir
+const GARAGE_JUMP_S := 0.32
+const GARAGE_FLASH := Color(1.8, 1.8, 1.8) # destello (modulate) al elegir
 # --- Créditos (desde Configuración) ---
 const CREDITS_TITLE := "CRÉDITOS"
 const CREDITS_Y := 50.0
@@ -103,11 +117,10 @@ const CREDITS_FONT_SIZE := 10
 const CREDITS_OUTLINE := 2
 # Pares [papel, nombre]; el papel va en CFG_SECTION_COLOR y el nombre en blanco.
 const CREDITS_LINES: Array = [
-	["Idea, guion y arte", "La Granja del 34"],
-	["Programación", "Ara con Claude (Anthropic)"],
+	["Idea, guion y arte", "34GameStudio"],
+	["Programación", "34GameStudio con Claude (Anthropic)"],
 	["Motor", "Godot Engine (MIT)"],
 	["Letras", "Fredoka y Poppins (SIL OFL)"],
-	["Furgoneta", "VW T3 · 1979-1992"],
 ]
 const CREDITS_NAME_X := 120.0
 const CREDITS_BACK_Y := 150.0
@@ -119,7 +132,7 @@ const SHEET_ICON_COLOR := Color("ffd24d")
 const SHEET_ICON_TEXT := "i"
 const SHEET_ICON_LABEL := "Ficha"
 const SHEET_CARD_MARGIN := 8.0
-const SHEET_CARD_COLOR := Color("d9e3e5") # fondo de las fichas de Ara
+const SHEET_CARD_COLOR := Color("d9e3e5") # fondo de las fichas de la dirección
 const SHEET_TEXT_COLOR := Color("1d2430")
 const SHEET_LABEL_COLOR := Color("5a6672")
 const SHEET_TITLE_FONT_SIZE := 12

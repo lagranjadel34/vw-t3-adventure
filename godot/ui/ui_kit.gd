@@ -81,3 +81,40 @@ static func particles(texture: Texture2D, frequency: float, life: Vector2, direc
 	tint.colors = PackedColorArray(tints)
 	p.color_initial_ramp = tint
 	return p
+
+
+## Zona de toque rectangular con fondo y texto centrado que llena la caja. `on_tap` al tocar o hacer clic.
+static func tap_box(parent: Node, text: String, rect: Rect2, on_tap: Callable, bg: Color,
+		text_color := Color.WHITE, size := 9) -> ColorRect:
+	var box := ColorRect.new()
+	box.color = bg
+	box.position = rect.position
+	box.size = rect.size
+	box.mouse_filter = Control.MOUSE_FILTER_STOP
+	box.gui_input.connect(func(event: InputEvent) -> void:
+		if (event is InputEventScreenTouch or event is InputEventMouseButton) and event.pressed:
+			on_tap.call())
+	var l := label(text, fredoka(true), size, text_color, 0, Vector2.ZERO)
+	l.clip_text = true
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	box.add_child(l)
+	l.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	parent.add_child(box)
+	return box
+
+
+## Texto centrado en una franja de ancho `width` alrededor de `y`. Devuelve la franja (Control);
+## el Label va dentro, anclado a toda la franja (así no se descentra antes de medir la fuente).
+static func centered(text: String, font: Font, size: int, color: Color, outline: int, y: float, width: float) -> Control:
+	var band := Control.new()
+	band.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	band.position = Vector2(0, y - size)
+	band.size = Vector2(width, size * 2)
+	var l := label(text, font, size, color, outline, Vector2.ZERO)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD
+	band.add_child(l)
+	l.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	return band

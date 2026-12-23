@@ -29,6 +29,8 @@ func _ready() -> void:
 
 	_ui.add_child(UiKit.label(MenuConfig.TITLE, UiKit.POPPINS_BOLD_ITALIC, MenuConfig.TITLE_FONT_SIZE, Color.WHITE,
 		MenuConfig.TITLE_OUTLINE, Vector2(MenuConfig.MENU_X, MenuConfig.TITLE_Y), Vector2(0, 0.5)))
+	_ui.add_child(UiKit.label(MenuConfig.SUBTITLE, UiKit.fredoka(true), MenuConfig.SUBTITLE_FONT_SIZE, Color.WHITE,
+		MenuConfig.SUBTITLE_OUTLINE, Vector2(MenuConfig.MENU_X, MenuConfig.SUBTITLE_Y), Vector2(0, 0.5)))
 
 	var press := MenuConfig.PRESS_TEXT_TOUCH if DisplayServer.is_touchscreen_available() else MenuConfig.PRESS_TEXT_KEYS
 	_press_text = UiKit.label(press, UiKit.fredoka(), MenuConfig.PRESS_FONT_SIZE, Color.WHITE, MenuConfig.PRESS_OUTLINE,

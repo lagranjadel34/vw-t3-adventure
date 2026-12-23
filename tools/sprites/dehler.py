@@ -1,4 +1,4 @@
-"""T3 de techo alto según las fichas de Ara. Dehler Profi (1983, ficha v2): azul con techo alto
+"""T3 de techo alto según las fichas de la dirección. Dehler Profi (1983, ficha v2): azul con techo alto
 azul, frente y panel del techo celestes, marcos de ventanas y banda baja celestes, escotilla y
 ventana en el techo, faros redondos, parachoques negros y llantas de aleación. Carthago: ocre con techo alto
 blanco redondeado, escotilla central, llantas de aleación, antinieblas amarillos y, en el lado

@@ -1,6 +1,6 @@
-# VW T3 Adventure
+# Pernocta: A Camper Adventure
 
-Juego top-down en pixel art, estilo GTA 1: sales de una Sevilla caótica en su VW T3, llega al bosque, busca un buen spot y acampa.
+Juego top-down en pixel art, estilo GTA 1: sales de una Sevilla caótica en tu furgo camper, llegas al bosque, busca un buen spot y acampa.
 
 Motor: Godot 4.5 (`godot/`). Cada cambio en `godot/` que llega a master genera un APK en [Releases](https://github.com/lagranjadel34/vw-t3-adventure/releases), que Obtainium detecta e instala en el móvil.
 

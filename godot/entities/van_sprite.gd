@@ -48,8 +48,10 @@ func _process(_delta: float) -> void:
 
 
 func _update_smoke(heading: float) -> void:
-	if _smoke_level != _van.damage_level:
-		_smoke_level = _van.damage_level
+	# Avería de motor: humo negro (el del daño máximo) aunque la chapa esté bien.
+	var level := GameConfig.VAN_DAMAGE_LEVELS - 1 if _van.black_smoke else _van.damage_level
+	if _smoke_level != level:
+		_smoke_level = level
 		_smoke.amount = GameConfig.VAN_SMOKE_AMOUNT[_smoke_level]
 		_smoke.color = GameConfig.VAN_SMOKE_COLORS[_smoke_level]
 	# Escape (metros del modelo) proyectado como en las hojas: el suelo se aplasta

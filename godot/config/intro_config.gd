@@ -78,7 +78,7 @@ const PANELS := [
 		"text": "Ruido, prisas, humo.",
 	},
 	{
-		# Ara dentro de la T3, en mitad del atasco (humo de tubos de escape)
+		# El personaje dentro de la furgo, en mitad del atasco (humo de tubos de escape)
 		"bg": Color("000000"),
 		"shapes": [],
 		"image": {
@@ -96,7 +96,7 @@ const PANELS := [
 		"bg": Color("22303c"),
 		"shapes": [
 			{"rect": Rect2(0, 110, 320, 30), "color": Color("3a3a3a")},
-			{"rect": Rect2(110, 70, 100, 50), "color": Color("f2efe6"), "label": "VW T3"},
+			{"rect": Rect2(110, 70, 100, 50), "color": Color("f2efe6"), "label": "Furgo"},
 			{"rect": Rect2(125, 115, 16, 10), "color": Color("111111")},
 			{"rect": Rect2(179, 115, 16, 10), "color": Color("111111")},
 		],

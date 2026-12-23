@@ -16,6 +16,10 @@ var _next: Label
 var _preview := Sprite2D.new()
 var _turn_t := 0.0
 var _frame := 0
+var _settle := 0.0 # quieta de perfil hasta que llega a 0
+var _platform := Polygon2D.new()
+var _rim := Line2D.new()
+var _choosing := false
 var _icon: Control
 var _sheet: Control
 var _sheet_close: Label
@@ -45,8 +49,18 @@ func _ready() -> void:
 	_ui.add_child(_name)
 
 	_preview.position = Vector2(screen.x - MenuConfig.GARAGE_PREVIEW_RIGHT, MenuConfig.GARAGE_PREVIEW_Y)
-	_preview.hframes = MenuConfig.GARAGE_GIRO_COLS
-	_preview.vframes = MenuConfig.GARAGE_GIRO_ROWS
+	var ellipse := PackedVector2Array()
+	for i in MenuConfig.GARAGE_PLATFORM_SEGMENTS:
+		var a := TAU * i / MenuConfig.GARAGE_PLATFORM_SEGMENTS
+		ellipse.append(Vector2(cos(a), sin(a)) * MenuConfig.GARAGE_PLATFORM_SIZE / 2)
+	_platform.polygon = ellipse
+	_platform.color = MenuConfig.GARAGE_PLATFORM_COLOR
+	_rim.points = ellipse
+	_rim.closed = true
+	_rim.width = GameConfig.LINE_WIDTH
+	_rim.default_color = MenuConfig.GARAGE_PLATFORM_RIM
+	_ui.add_child(_platform)
+	_ui.add_child(_rim)
 	_ui.add_child(_preview)
 	_prev = _option_label(MenuConfig.GARAGE_PREV, Vector2(_preview.position.x - MenuConfig.GARAGE_ARROW_DX, MenuConfig.GARAGE_ARROW_Y))
 	_next = _option_label(MenuConfig.GARAGE_NEXT, Vector2(_preview.position.x + MenuConfig.GARAGE_ARROW_DX, MenuConfig.GARAGE_ARROW_Y))
@@ -73,10 +87,17 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	if _choosing:
+		return
+	if _settle > 0.0:
+		_settle -= delta
+		return
+	var v: Dictionary = VehicleConfig.VEHICLES[_index]
+	var step: float = v.get("giro_turn_s", MenuConfig.GARAGE_TURN_S)
 	_turn_t += delta
-	if _turn_t >= MenuConfig.GARAGE_TURN_S:
-		_turn_t -= MenuConfig.GARAGE_TURN_S
-		_frame = (_frame + 1) % MenuConfig.GARAGE_GIRO_COLS
+	if _turn_t >= step:
+		_turn_t -= step
+		_frame = (_frame + 1) % _preview.hframes
 		_preview.frame = _frame
 
 
@@ -131,8 +152,21 @@ func _unhandled_input(event: InputEvent) -> void:
 func _activate(row: int) -> void:
 	match row:
 		Row.CHOOSE:
+			if _choosing:
+				return
+			_choosing = true
 			Settings.set_vehicle(VehicleConfig.VEHICLES[_index].id)
-			get_tree().change_scene_to_file(GAME_SCENE)
+			_beep.play()
+			# Salto y destello de la furgo elegida; luego, a jugar.
+			var base := _preview.position
+			var t := create_tween()
+			t.tween_property(_preview, "position:y", base.y - MenuConfig.GARAGE_JUMP_PX, MenuConfig.GARAGE_JUMP_S / 2) \
+				.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+			t.parallel().tween_property(_preview, "modulate", MenuConfig.GARAGE_FLASH, MenuConfig.GARAGE_JUMP_S / 2)
+			t.tween_property(_preview, "position:y", base.y, MenuConfig.GARAGE_JUMP_S / 2) \
+				.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+			t.parallel().tween_property(_preview, "modulate", Color.WHITE, MenuConfig.GARAGE_JUMP_S / 2)
+			t.tween_callback(func() -> void: get_tree().change_scene_to_file(GAME_SCENE))
 		Row.BACK:
 			_back()
 
@@ -159,6 +193,17 @@ func _show_vehicle() -> void:
 		_details.append(line)
 		_ui.add_child(line)
 	_preview.texture = load(v.giro)
+	_preview.hframes = v.get("giro_frames", MenuConfig.GARAGE_GIRO_COLS)
+	_preview.vframes = v.get("giro_rows", MenuConfig.GARAGE_GIRO_ROWS)
+	# Llega quieta de perfil y después empieza a girar.
+	_frame = v.get("giro_lateral", 0)
+	_preview.frame = _frame
+	_turn_t = 0.0
+	_settle = MenuConfig.GARAGE_SETTLE_S
+	var frame_h := _preview.texture.get_height() / float(_preview.vframes)
+	var ground_y: float = _preview.position.y - frame_h / 2 + v.get("giro_ground", frame_h)
+	_platform.position = Vector2(_preview.position.x, ground_y)
+	_rim.position = _platform.position
 	var chosen: bool = v.id == Settings.vehicle_id
 	_rows[Row.CHOOSE].text = MenuConfig.GARAGE_CHOSEN if chosen else MenuConfig.GARAGE_CHOOSE
 	_rows[Row.CHOOSE].size = _rows[Row.CHOOSE].get_minimum_size()
